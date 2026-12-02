@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JC Lab (제이씨랩) — Mobile &amp; Web Software Development</title>
+  <meta name="description" content="JC Lab (제이씨랩) is a software development studio based in Seoul, South Korea, building mobile and web applications.">
+  <meta name="theme-color" content="#0f172a">
+  <!-- google-site-verification -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --ink: #0f172a;
+      --muted: #55637a;
+      --line: #e3e8ef;
+      --bg: #f7f9fc;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+                   "Malgun Gothic", "Noto Sans KR", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    header.hero {
+      background: linear-gradient(160deg, #0f172a 0%, #16233c 55%, #1d3054 100%);
+      color: #fff;
+      padding: 72px 0 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: #ffffff14; border: 1px solid #ffffff2e;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; letter-spacing: .5px; font-size: 17px;
+    }
+    .brand-name { font-size: 18px; font-weight: 650; letter-spacing: .2px; }
+    .brand-name span { color: #ffffffa8; font-weight: 400; }
+    h1 {
+      margin: 30px 0 14px;
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.22;
+      letter-spacing: -.6px;
+      font-weight: 700;
+    }
+    .lede {
+      margin: 0;
+      max-width: 660px;
+      font-size: clamp(16px, 2.1vw, 18px);
+      color: #d9e2f1;
+    }
+    .tags { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 13px; color: #e6ecf7;
+      background: #ffffff12; border: 1px solid #ffffff26;
+      padding: 5px 12px; border-radius: 999px;
+    }
+
+    main { padding: 56px 0 8px; }
+    section + section { margin-top: 44px; }
+    h2 {
+      font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase;
+      color: var(--muted); font-weight: 650; margin: 0 0 18px;
+    }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 30px 32px;
+      box-shadow: 0 1px 2px #0f172a08;
+    }
+    .card p { margin: 0; color: #2c3a51; }
+    .card p + p { margin-top: 14px; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .item {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px 22px 24px;
+    }
+    .item h3 { margin: 0 0 8px; font-size: 16px; font-weight: 650; }
+    .item p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    dl.contact {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      margin: 0; padding: 8px 32px;
+    }
+    dl.contact > div {
+      display: flex; flex-wrap: wrap; gap: 6px 24px;
+      padding: 16px 0; border-bottom: 1px solid var(--line);
+    }
+    dl.contact > div:last-child { border-bottom: 0; }
+    dt { width: 120px; flex: 0 0 120px; color: var(--muted); font-size: 14.5px; }
+    dd { margin: 0; font-size: 15.5px; }
+    dd a { color: var(--accent); text-decoration: none; }
+    dd a:hover { text-decoration: underline; }
+    .mono { font-variant-numeric: tabular-nums; letter-spacing: .2px; }
+
+    footer {
+      margin-top: 56px; border-top: 1px solid var(--line);
+      padding: 26px 0 44px; color: var(--muted); font-size: 13.5px;
+      display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between;
+    }
+
+    @media (max-width: 720px) {
+      header.hero { padding: 52px 0 46px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 24px 22px; }
+      dl.contact { padding: 4px 22px; }
+      dt { width: 100%; flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">JC</div>
+        <div class="brand-name">JC Lab <span>· 제이씨랩</span></div>
+      </div>
+      <h1>Practical software,<br>built and shipped.</h1>
+      <p class="lede">
+        JC Lab is an independent software studio based in Seoul, South Korea.
+        We design and develop mobile and web applications — from first prototype to release.
+      </p>
+      <div class="tags">
+        <span class="tag">Android</span>
+        <span class="tag">Web applications</span>
+        <span class="tag">Mobile &amp; web</span>
+        <span class="tag">App development</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section>
+        <h2>About</h2>
+        <div class="card">
+          <p>
+            <strong>JC Lab (제이씨랩)</strong> develops application software, including mobile and web
+            applications. We work on the whole product: interface design, application development,
+            and the release and operation that follow.
+          </p>
+          <p lang="ko">
+            제이씨랩은 응용 소프트웨어 및 모바일·웹 앱을 개발하는 소프트웨어 스튜디오입니다.
+            기획 단계의 아이디어를 실제로 동작하는 앱과 웹 서비스로 만들어 출시합니다.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>What we do</h2>
+        <div class="grid">
+          <div class="item">
+            <h3>Mobile apps</h3>
+            <p>Android applications, including web-app hybrid products, built for the Google Play store.</p>
+          </div>
+          <div class="item">
+            <h3>Web applications</h3>
+            <p>Responsive web services and dashboards, from static sites to data-driven tools.</p>
+          </div>
+          <div class="item">
+            <h3>Maintenance &amp; operations</h3>
+            <p>Ongoing updates, release management, and practical support after launch.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <dl class="contact">
+          <div>
+            <dt>Business name</dt>
+            <dd>JC Lab (제이씨랩)</dd>
+          </div>
+          <div>
+            <dt>Business</dt>
+            <dd>Application software development · Mobile &amp; web app development</dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>Seoul, South Korea</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:jclabkorea@gmail.com">jclabkorea@gmail.com</a></dd>
+          </div>
+        </dl>
+      </section>
+
+      <footer>
+        <div>© <span id="y">2026</span> JC Lab (제이씨랩). All rights reserved.</div>
+        <div>Seoul, South Korea</div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
